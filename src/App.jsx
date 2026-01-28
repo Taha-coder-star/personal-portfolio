@@ -2,13 +2,15 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import PillNav from './Components/PillNav';
 import Galaxy from './Components/Galaxy';
-import reactLogo from './assets/react.svg';
+// removed react logo for minimal social navbar
 import profileImg from './assets/1.jpeg';
 import './App.css';
 
 function App() {
   const [shootingStars, setShootingStars] = useState([]);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [formStatus, setFormStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -17,7 +19,6 @@ function App() {
     const update = () => setReducedMotion(Boolean(media.matches));
     update();
 
-    // Safari fallback uses addListener/removeListener
     if (media.addEventListener) {
       media.addEventListener('change', update);
       return () => media.removeEventListener('change', update);
@@ -26,7 +27,6 @@ function App() {
     return () => media.removeListener(update);
   }, []);
 
-  // Create shooting stars effect
   useEffect(() => {
     if (reducedMotion) return;
     const createShootingStar = () => {
@@ -129,16 +129,38 @@ function App() {
         </style>
 
         <PillNav
-          logo={reactLogo}
-          logoAlt="Portfolio Logo"
           items={[
-            { label: 'Home', href: '#home' },
-            { label: 'About', href: '#about' },
-            { label: 'Projects', href: '#projects' },
-            { label: 'Contact', href: '#contact' }
+            {
+              label: 'Instagram',
+              href: 'https://www.instagram.com/tahaahme_d/',
+              icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/instagram.svg',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            {
+              label: 'WhatsApp',
+              href: 'https://wa.me/923091298048',
+              icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/whatsapp.svg',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            {
+              label: 'LinkedIn',
+              href: 'https://www.linkedin.com/in/taha-ahmed-6607b1290/',
+              icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/linkedin.svg',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            {
+              label: 'GitHub',
+              href: 'https://github.com/Taha-coder-star',
+              icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/github.svg',
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            }
           ]}
-          activeHref="#home"
-          className="custom-nav"
+          activeHref=""
+          className="custom-nav minimal"
           ease="power2.easeOut"
           baseColor="rgba(10, 10, 30, 0.95)"
           pillColor="rgba(74, 74, 255, 0.2)"
@@ -173,10 +195,7 @@ function App() {
             <div className="about-text">
               <h2 className="section-title">About Me</h2>
               <p className="section-text">
-                I'm a passionate developer who loves building beautiful and functional web applications
-                that transcend the ordinary. With expertise in modern technologies and a creative approach
-                to problem-solving, I craft seamless user experiences that make a lasting impact.
-                Every project is a journey through the digital universe, where innovation meets elegance.
+               I am currently a sixth-semester student at FAST with a strong passion for technology and innovation. I am a tech enthusiast who loves exploring emerging trends in the field of computing. I have intermediate knowledge in AI and deep learning, and I enjoy experimenting with projects that apply machine learning to real-world problems. Constant learning and staying updated with the latest tech advancements drive me, and I aim to build impactful solutions using AI and modern technologies.
               </p>
             </div>
           </div>
@@ -191,24 +210,47 @@ function App() {
             </p>
             <div className="projects-grid">
               <div className="project-card">
-                <h3>Galaxy Portfolio</h3>
+                <h3>
+                  <a href="https://github.com/Taha-coder-star/mern-stack-" target="_blank" rel="noopener noreferrer">
+                    ShopHub - E-commerce Platform
+                  </a>
+                </h3>
                 <p>
-                  An immersive portfolio experience featuring interactive 3D galaxy effects,
-                  smooth animations, and a cosmic aesthetic that pushes the boundaries of web design.
+                  A fully functional e-commerce platform built with MERN stack. Features include product catalog, 
+                  secure checkout, user authentication, order management, and admin dashboard for inventory control.
                 </p>
               </div>
               <div className="project-card">
-                <h3>Stellar UI Components</h3>
+                <h3>
+                  <a href="https://github.com/Taha-coder-star/web-programming" target="_blank" rel="noopener noreferrer">
+                    Creative Web Designs
+                  </a>
+                </h3>
                 <p>
-                  A collection of reusable, beautifully animated React components with a space-themed
-                  design system that brings any application to life.
+                  A portfolio of responsive web projects showcasing modern UI/UX design principles. 
+                  Built with HTML5, CSS3, and vanilla JavaScript. Deployed on Vercel with pixel-perfect implementations.
                 </p>
               </div>
               <div className="project-card">
-                <h3>Nebula Dashboard</h3>
+                <h3>
+                  <a href="https://github.com/Taha-coder-star/Library-Management-System-IRVINE-32" target="_blank" rel="noopener noreferrer">
+                    LibraryCore - System Management
+                  </a>
+                </h3>
                 <p>
-                  A data visualization platform with stunning cosmic visuals and intuitive interactions
-                  that transform complex data into beautiful insights.
+                  An advanced library management system built with low-level programming and Assembly. 
+                  Demonstrates system-level optimization, memory management, and algorithmic efficiency.
+                </p>
+              </div>
+              <div className="project-card">
+                <h3>
+                  <a href="https://github.com/Taha-coder-star" target="_blank" rel="noopener noreferrer">
+                    TaskFlow - Collaboration Suite
+                  </a>
+                </h3>
+                <p>
+                  A modern MERN-based project management suite with real-time collaboration features. 
+                  Includes task tracking, team workspaces, deadline notifications, and activity feeds for seamless team coordination.
                 </p>
               </div>
             </div>
@@ -222,7 +264,15 @@ function App() {
             <p className="section-text">
               Ready to launch your next project? Let's connect across the digital cosmos
             </p>
-            <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+            <form 
+              className="contact-form" 
+              action="https://formspree.io/f/mreqnbpk"
+              method="POST"
+              onSubmit={(e) => {
+                setIsSubmitting(true);
+                setFormStatus('Sending...');
+              }}
+            >
               <div className="form-group">
                 <label htmlFor="name">NAME</label>
                 <input
@@ -252,9 +302,10 @@ function App() {
                   required
                 />
               </div>
-              <button type="submit" className="submit-btn">
-                SEND MESSAGE
+              <button type="submit" className="submit-btn" disabled={isSubmitting}>
+                {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}
               </button>
+              {formStatus && <p style={{ color: '#00d4ff', marginTop: '1rem' }}>{formStatus}</p>}
             </form>
           </div>
         </section>

@@ -225,17 +225,19 @@ const PillNav = ({
     return (
         <div className="pill-nav-container">
             <nav className={`pill-nav ${className}`} aria-label="Primary" style={cssVars}>
-                <a
-                    className="pill-logo"
-                    href="#"
-                    aria-label="Home"
-                    onMouseEnter={handleLogoEnter}
-                    ref={el => {
-                        logoRef.current = el;
-                    }}
-                >
-                    <img src={logo} alt={logoAlt} ref={logoImgRef} />
-                </a>
+                {logo && (
+                    <a
+                        className="pill-logo"
+                        href="#"
+                        aria-label="Home"
+                        onMouseEnter={handleLogoEnter}
+                        ref={el => {
+                            logoRef.current = el;
+                        }}
+                    >
+                        <img src={logo} alt={logoAlt} ref={logoImgRef} />
+                    </a>
+                )}
 
                 <div className="pill-nav-items desktop-only" ref={navItemsRef}>
                     <ul className="pill-list" role="menubar">
@@ -244,8 +246,8 @@ const PillNav = ({
                                 {isRouterLink(item.href) ? (
                                     <Link
                                         role="menuitem"
-                                        to={item.href}
-                                        className={`pill${activeHref === item.href ? ' is-active' : ''}`}
+                                                        to={item.href}
+                                                        className={`pill${activeHref === item.href ? ' is-active' : ''}${item.icon ? ' icon-only' : ''}`}
                                         aria-label={item.ariaLabel || item.label}
                                         onMouseEnter={() => handleEnter(i)}
                                         onMouseLeave={() => handleLeave(i)}
@@ -257,18 +259,26 @@ const PillNav = ({
                                                 circleRefs.current[i] = el;
                                             }}
                                         />
-                                        <span className="label-stack">
-                                            <span className="pill-label">{item.label}</span>
-                                            <span className="pill-label-hover" aria-hidden="true">
-                                                {item.label}
-                                            </span>
-                                        </span>
+                                                        <span className="label-stack">
+                                                            {item.icon ? (
+                                                                <img src={item.icon} alt={item.label} className="pill-icon" />
+                                                            ) : (
+                                                                <>
+                                                                    <span className="pill-label">{item.label}</span>
+                                                                    <span className="pill-label-hover" aria-hidden="true">
+                                                                        {item.label}
+                                                                    </span>
+                                                                </>
+                                                            )}
+                                                        </span>
                                     </Link>
                                 ) : (
                                     <a
                                         role="menuitem"
-                                        href={item.href}
-                                        className={`pill${activeHref === item.href ? ' is-active' : ''}`}
+                                                        href={item.href}
+                                                        target={item.target}
+                                                        rel={item.rel}
+                                                        className={`pill${activeHref === item.href ? ' is-active' : ''}${item.icon ? ' icon-only' : ''}`}
                                         aria-label={item.ariaLabel || item.label}
                                         onMouseEnter={() => handleEnter(i)}
                                         onMouseLeave={() => handleLeave(i)}
@@ -280,12 +290,18 @@ const PillNav = ({
                                                 circleRefs.current[i] = el;
                                             }}
                                         />
-                                        <span className="label-stack">
-                                            <span className="pill-label">{item.label}</span>
-                                            <span className="pill-label-hover" aria-hidden="true">
-                                                {item.label}
-                                            </span>
-                                        </span>
+                                                        <span className="label-stack">
+                                                            {item.icon ? (
+                                                                <img src={item.icon} alt={item.label} className="pill-icon" />
+                                                            ) : (
+                                                                <>
+                                                                    <span className="pill-label">{item.label}</span>
+                                                                    <span className="pill-label-hover" aria-hidden="true">
+                                                                        {item.label}
+                                                                    </span>
+                                                                </>
+                                                            )}
+                                                        </span>
                                     </a>
                                 )}
                             </li>

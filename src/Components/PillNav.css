@@ -139,6 +139,20 @@
     will-change: transform, opacity;
 }
 
+/* Icon-only pill styling */
+.pill.icon-only {
+    padding: 8px;
+    width: auto;
+}
+
+.pill-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+    object-fit: contain;
+    filter: invert(1) brightness(1.2);
+}
+
 .pill.is-active::after {
     content: '';
     position: absolute;

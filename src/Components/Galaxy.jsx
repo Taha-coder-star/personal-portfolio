@@ -267,28 +267,35 @@ export default function Galaxy({
         let lastFrameT = 0;
 
         function update(t) {
-            animateId = requestAnimationFrame(update);
-            if (maxFps && maxFps > 0) {
-                const minDelta = 1000 / maxFps;
-                if (t - lastFrameT < minDelta) return;
-                lastFrameT = t;
-            }
-            if (!disableAnimation) {
-                program.uniforms.uTime.value = t * 0.001;
-                program.uniforms.uStarSpeed.value = (t * 0.001 * starSpeed) / 10.0;
-            }
+          animateId = requestAnimationFrame(update);
 
-            const lerpFactor = 0.05;
-            smoothMousePos.current.x += (targetMousePos.current.x - smoothMousePos.current.x) * lerpFactor;
-            smoothMousePos.current.y += (targetMousePos.current.y - smoothMousePos.current.y) * lerpFactor;
+          const minDelta = maxFps && maxFps > 0 ? 1000 / maxFps : 0;
+          // compute delta before we update lastFrameT so the value represents the actual time since
+          // the previous rendered frame (important for frame-rate-independent smoothing)
+          let delta = lastFrameT ? t - lastFrameT : 16.6667;
+          if (minDelta && delta < minDelta) return;
+          lastFrameT = t;
+          const dt = Math.max(0, delta) / 1000;
 
-            smoothMouseActive.current += (targetMouseActive.current - smoothMouseActive.current) * lerpFactor;
+          if (!disableAnimation) {
+            program.uniforms.uTime.value = t * 0.001;
+            program.uniforms.uStarSpeed.value = (t * 0.001 * starSpeed) / 10.0;
+          }
 
-            program.uniforms.uMouse.value[0] = smoothMousePos.current.x;
-            program.uniforms.uMouse.value[1] = smoothMousePos.current.y;
-            program.uniforms.uMouseActiveFactor.value = smoothMouseActive.current;
+          // frame-rate independent exponential smoothing (produces consistent responsiveness)
+          const responsiveness = 12.0; // higher = snappier, lower = smoother/slower
+          const lerpFactor = 1 - Math.exp(-responsiveness * dt);
 
-            renderer.render({ scene: mesh });
+          smoothMousePos.current.x += (targetMousePos.current.x - smoothMousePos.current.x) * lerpFactor;
+          smoothMousePos.current.y += (targetMousePos.current.y - smoothMousePos.current.y) * lerpFactor;
+
+          smoothMouseActive.current += (targetMouseActive.current - smoothMouseActive.current) * lerpFactor;
+
+          program.uniforms.uMouse.value[0] = smoothMousePos.current.x;
+          program.uniforms.uMouse.value[1] = smoothMousePos.current.y;
+          program.uniforms.uMouseActiveFactor.value = smoothMouseActive.current;
+
+          renderer.render({ scene: mesh });
         }
         animateId = requestAnimationFrame(update);
         ctn.appendChild(gl.canvas);
